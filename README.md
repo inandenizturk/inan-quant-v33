@@ -1,48 +1,48 @@
 # İnan Quant V33 — MAE/MFE Trade Quality Edition
 
-XAUUSD (Altın) için MetaTrader 5 Expert Advisor (MQL5).
-Strateji: **Donchian Breakout (M15) + H1 Trend Filtresi + C3 çıkış (trailing ON, BE OFF)**, ağırlıklı Signal Quality Score (0-100) ve kademeli rejim filtresi (ATR yüzdelik + ADX kapısı).
+MetaTrader 5 Expert Advisor (MQL5) for XAUUSD (Gold).
+Strategy: **Donchian Breakout (M15) + H1 Trend Filter + C3 exit (trailing ON, BE OFF)**, with a weighted Signal Quality Score (0-100) and a graduated regime filter (ATR percentile + ADX gate).
 
-## Özellikler
+## Features
 
-- **Donchian Breakout (M15)**: 12 barlık kanal kırılımı + momentum mumu doğrulaması
-- **H1 Trend Filtresi**: EMA50/EMA200 mesafesine göre yön filtresi
-- **Signal Quality Score**: 0-100 arası ağırlıklı skor, eşik optimize edilebilir (`InpQualityThreshold`)
-- **Rejim Filtresi Varyantları** (`InpRegimeVariant`):
-  - `E1_NO_FILTER` — baseline (filtre yok)
-  - `E2_ADX_ONLY` — sadece ADX(14) > eşik
-  - `E3_ATR_QUALITY` — ATR yüzdelik kalite filtresi
-  - `E4_ADX_AND_ATR` — ADX + ATR (en sıkı)
-- **Haber Filtresi (V33)**: Otomatik MT5 Ekonomik Takvim veya manuel TR saat aralıkları (`InpNewsMode`)
-- **MAE/MFE Takibi (V33)**: Açık pozisyon başına anlık Max Adverse/Favorable Excursion; kapanışta CSV'ye yazılır
-- **Monte Carlo Simülasyonu**: Backtest sonunda permütasyon bazlı ruin/DD raporu
-- **Rejim Bazlı Diagnostik (V29)**: `InpRegimePeriods` ile tarih bazlı dönem tanımları; sayaçlar ve quality bucket'lar dönem kırılımıyla raporlanır
-- **Trade Journal**: Giriş (`İnan_Entries_V33.csv`) ve kapanış (`İnan_Trades_V33.csv`) kayıtları, `positionId` ile join'lenebilir; diagnostik rapor `İnan_Diag_V33.txt`
+- **Donchian Breakout (M15)**: 12-bar channel breakout with momentum candle confirmation
+- **H1 Trend Filter**: directional filter based on EMA50/EMA200 distance
+- **Signal Quality Score**: weighted 0-100 score with an optimizable threshold (`InpQualityThreshold`)
+- **Regime Filter Variants** (`InpRegimeVariant`):
+  - `E1_NO_FILTER` — baseline (no filter)
+  - `E2_ADX_ONLY` — ADX(14) > threshold only
+  - `E3_ATR_QUALITY` — ATR percentile quality filter
+  - `E4_ADX_AND_ATR` — ADX + ATR (strictest)
+- **News Filter (V33)**: automatic MT5 Economic Calendar or manual Turkey-time windows (`InpNewsMode`)
+- **MAE/MFE Tracking (V33)**: real-time Max Adverse/Favorable Excursion per open position, written to CSV on close
+- **Monte Carlo Simulation**: permutation-based ruin/drawdown report at the end of a backtest
+- **Regime-Based Diagnostics (V29)**: date-based period definitions via `InpRegimePeriods`; counters and quality buckets are also reported per regime
+- **Trade Journal**: entry (`İnan_Entries_V33.csv`) and close (`İnan_Trades_V33.csv`) records, joinable via `positionId`; diagnostic report in `İnan_Diag_V33.txt`
 
-## Risk Yönetimi
+## Risk Management
 
-- %1.5 risk / işlem (ayarlanabilir), $100 sermaye ile başlatılabilir
-- `MaxLot = 0.05` sabit üst sınır + bakiyeye duyarlı lot kısıtı
-- Günlük işlem limiti, günlük zarar limiti (%3) ve equity drawdown freni (%15)
-- Seans filtresi: TR saatiyle 10:00–13:00 ve 15:30–18:30
+- 1.5% risk per trade (configurable), startable with $100 capital
+- Hard `MaxLot = 0.05` cap plus balance-aware lot constraint
+- Daily trade limit, daily loss limit (3%), and equity drawdown brake (15%)
+- Session filter: 10:00–13:00 and 15:30–18:30 Turkey time
 
-## Kurulum
+## Installation
 
-1. `InanDenizTurk_V33.mq5` dosyasını MT5 veri klasöründeki `MQL5/Experts/` altına kopyalayın.
-2. MetaEditor'da açıp derleyin (F7).
-3. Grafiğe **XAUUSD M15** üzerinde ekleyin (`InpEnforceSymbolXAU=true` iken başka sembolde çalışmaz).
-4. Strateji Testeri'nde optimize edilecek başlıca girdiler: `InpRegimeVariant`, `InpQualityThreshold`, `InpADXThreshold`, `InpATRPctThreshold`.
+1. Copy `InanDenizTurk_V33.mq5` into `MQL5/Experts/` inside your MT5 data folder.
+2. Open it in MetaEditor and compile (F7).
+3. Attach it to an **XAUUSD M15** chart (with `InpEnforceSymbolXAU=true` it refuses to run on other symbols).
+4. Main inputs to optimize in the Strategy Tester: `InpRegimeVariant`, `InpQualityThreshold`, `InpADXThreshold`, `InpATRPctThreshold`.
 
-## Çıktı Dosyaları
+## Output Files
 
-| Dosya | İçerik |
+| File | Contents |
 |---|---|
-| `İnan_Diag_V33.txt` | Diagnostik sayaçlar, quality bucket ve rejim kırılım raporu, Monte Carlo özeti |
-| `İnan_Entries_V33.csv` | Giriş anı feature kaydı (quality, bodyRatio, saat, rejim, sl_pts, ...) |
-| `İnan_Trades_V33.csv` | Kapanış kaydı (kâr, MAE/MFE, R-multiple, süre, çıkış nedeni, ...) |
+| `İnan_Diag_V33.txt` | Diagnostic counters, quality buckets, per-regime breakdown report, Monte Carlo summary |
+| `İnan_Entries_V33.csv` | Entry-time feature record (quality, bodyRatio, hour, regime, sl_pts, ...) |
+| `İnan_Trades_V33.csv` | Close record (profit, MAE/MFE, R-multiple, duration, exit reason, ...) |
 
-Dosyalar Strateji Testeri'nde `Tester/Files`, canlıda `MQL5/Files` altına yazılır.
+Files are written under `Tester/Files` in the Strategy Tester and under `MQL5/Files` in live trading.
 
-## Uyarı
+## Disclaimer
 
-Bu yazılım eğitim/araştırma amaçlıdır. Kaldıraçlı ürünlerde işlem yapmak yüksek risk içerir; geçmiş backtest performansı gelecekteki sonuçların garantisi değildir. Sorumluluk kullanıcıya aittir.
+This software is for educational and research purposes only. Trading leveraged products involves significant risk; past backtest performance is no guarantee of future results. Use at your own risk.
