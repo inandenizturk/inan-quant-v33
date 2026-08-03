@@ -1,0 +1,11 @@
+# MT5 compiled binaries
+*.ex5
+
+# EA output files
+*.csv
+*.log
+İnan_Diag_*.txt
+
+# OS
+.DS_Store
+Thumbs.db
