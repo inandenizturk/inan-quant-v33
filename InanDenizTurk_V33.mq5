@@ -1802,7 +1802,7 @@ int OnInit()
 //+------------------------------------------------------------------+
 //| V33: Monte Carlo Simulation                                       |
 //| Magic-number filtreli trade P&L'leri toplar, N permutasyon uretir |
-//| Sonuclari KeremQuant_MC_V33.txt dosyasina yazar                   |
+//| Sonuclari İnanQuant_MC_V33.txt dosyasina yazar                   |
 //+------------------------------------------------------------------+
 void RunMonteCarlo()
 {
@@ -1907,7 +1907,7 @@ void RunMonteCarlo()
       var5 = finals[p5idx];
    }
 
-   string mcFile = "KeremQuant_MC_V33.txt";
+   string mcFile = "İnanQuant_MC_V33.txt";
    int fh = FileOpen(mcFile, FILE_WRITE | FILE_TXT | FILE_ANSI);
    if(fh == INVALID_HANDLE)
    {
