@@ -1,5 +1,9 @@
 //+------------------------------------------------------------------+
-//|                  İnan Deniz Türk_V33.mq5                           |
+//|                  
+             
+//+------------------------------------------------------------------+
+//|                
+//|               İnan Deniz Türk_V33.mq5                           |
 //|                                                                  |
 //|  V33 - "MAE/MFE Trade Quality Edition"                           |
 //|                                                                  |
@@ -13,15 +17,16 @@
 //|    3) Diagnostic sayaclari + quality bucket'lar artik rejim     |
 //|       bazinda da PARALEL tutuluyor (g_diagR[], g_qBucketsR[])   |
 //|    4) WriteDiagnostic() sonunda rejim bazli kirilim raporu eklendi|
-//|    5) Mevcut TUM strateji mantigi/sayim DEGISMEDI - sadece      |
-//|       raporlama genisletildi (mevcut okuma/yazma dallari ayni)  |
 //|                                                                  |
-//|  V30'dan degisiklik (V29 koduna gore):                          |
+//|                                                                  |
+//|                                                                  |
+//|   V30'dan degisiklik (V29 koduna gore):                          |
 //|    1) WriteEntryRow: positionId + bodyRatio + hour_tr + weekday  |
 //|       + regime kolonlari eklendi (tab-ayirici, join-hazir)       |
 //|    2) WriteTradeRow: positionId kolonu eklendi                   |
-//|    3) Disarida: analyze_v30.py entries+trades'i positionId ile   |
-//|       join'leyip tek satir feature+outcome CSV olusturur         |
+//|    3)// External: analyze_v33.py merges entries and trades on
+//|          positionId, producing a unified feature+outcome CSV.    |
+//|      positionId, producing a unified feature+outcome CSV.        |
 //|                                                                  |
 //|  V33'den degisiklik (V30 koduna gore):                          |
 //|    1) PositionTracker struct: acik pozisyon basi MAE/MFE        |
